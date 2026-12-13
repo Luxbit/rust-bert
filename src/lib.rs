@@ -194,10 +194,18 @@
 extern crate core;
 
 #[cfg(all(not(feature = "libtorch"), not(feature = "onnx")))]
-compile_error!("rust-bert requires an inference backend: enable the `libtorch` or the `onnx` feature.");
+compile_error!(
+    "rust-bert requires an inference backend: enable the `libtorch` or the `onnx` feature."
+);
 
-#[cfg(all(feature = "remote", not(feature = "default-tls"), not(feature = "rustls-tls")))]
-compile_error!("the `remote` feature requires a TLS backend: enable `default-tls` or `rustls-tls`.");
+#[cfg(all(
+    feature = "remote",
+    not(feature = "default-tls"),
+    not(feature = "rustls-tls")
+))]
+compile_error!(
+    "the `remote` feature requires a TLS backend: enable `default-tls` or `rustls-tls`."
+);
 
 // Compile the examples in the README as doctests. This item only exists while
 // rustdoc collects doctests, so the README is not duplicated in the rendered

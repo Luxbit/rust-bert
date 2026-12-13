@@ -494,7 +494,7 @@ recommended to submit prompts of similar length for best results
 
 ```rust,no_run
 use rust_bert::gpt2::GPT2Generator;
-use rust_bert::pipelines::generation_utils::GenerateOptions;
+use rust_bert::pipelines::generation_utils::{GenerateOptions, LanguageGenerator};
 
 fn main() -> anyhow::Result<()> {
     let model = GPT2Generator::new(Default::default())?;
@@ -662,6 +662,7 @@ fn main() -> anyhow::Result<()> {
        systems programming but also offers high-level features including functional programming constructs.";
 
     let output = keyword_extraction_model.predict(&[input])?;
+    Ok(())
 }
 ```
 

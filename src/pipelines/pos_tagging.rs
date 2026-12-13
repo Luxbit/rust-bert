@@ -85,19 +85,19 @@ use crate::common::error::RustBertError;
 use crate::pipelines::token_classification::{TokenClassificationConfig, TokenClassificationModel};
 use serde::{Deserialize, Serialize};
 
-use crate::pipelines::common::TokenizerOption;
-#[cfg(feature = "remote")]
-use crate::pipelines::token_classification::LabelAggregationOption;
-#[cfg(feature = "remote")]
-use crate::Device;
-#[cfg(feature = "remote")]
-use crate::pipelines::common::{ModelResource, ModelType};
 #[cfg(feature = "remote")]
 use crate::mobilebert::{
     MobileBertConfigResources, MobileBertModelResources, MobileBertVocabResources,
 };
+use crate::pipelines::common::TokenizerOption;
+#[cfg(feature = "remote")]
+use crate::pipelines::common::{ModelResource, ModelType};
+#[cfg(feature = "remote")]
+use crate::pipelines::token_classification::LabelAggregationOption;
 #[cfg(feature = "remote")]
 use crate::resources::RemoteResource;
+#[cfg(feature = "remote")]
+use crate::Device;
 
 #[derive(Debug, Serialize, Deserialize)]
 /// # Part of Speech tag

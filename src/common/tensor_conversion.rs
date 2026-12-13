@@ -73,7 +73,10 @@ pub(crate) fn tensor_to_vec_i64(tensor: &Tensor) -> Result<Vec<i64>, RustBertErr
 /// inputs crash the op dispatch (e.g. libtorch's MPS `index_select` fails with
 /// "Placeholder storage has not been allocated on MPS device" when handed CPU
 /// indices).
-pub(crate) fn array_to_tensor_f32(array: &ArrayD<f32>, device: Device) -> Result<Tensor, RustBertError> {
+pub(crate) fn array_to_tensor_f32(
+    array: &ArrayD<f32>,
+    device: Device,
+) -> Result<Tensor, RustBertError> {
     let shape: Vec<i64> = array.shape().iter().map(|&dim| dim as i64).collect();
     let data: Vec<f32> = array.iter().copied().collect();
     Ok(Tensor::from_slice(&data)
@@ -85,7 +88,10 @@ pub(crate) fn array_to_tensor_f32(array: &ArrayD<f32>, device: Device) -> Result
 /// `tch` tensor on `device`.
 ///
 /// See `array_to_tensor_f32` for why `device` is mandatory.
-pub(crate) fn array_to_tensor_i64(array: &ArrayD<i64>, device: Device) -> Result<Tensor, RustBertError> {
+pub(crate) fn array_to_tensor_i64(
+    array: &ArrayD<i64>,
+    device: Device,
+) -> Result<Tensor, RustBertError> {
     let shape: Vec<i64> = array.shape().iter().map(|&dim| dim as i64).collect();
     let data: Vec<i64> = array.iter().copied().collect();
     Ok(Tensor::from_slice(&data)

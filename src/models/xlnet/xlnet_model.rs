@@ -1617,7 +1617,8 @@ impl PrivateLanguageGenerator for XLNetGenerator {
         #[cfg(feature = "libtorch")]
         let input_ids = option_array2_to_tensor(Some(&input_ids), self.get_device()).unwrap();
         #[cfg(feature = "libtorch")]
-        let _attention_mask = option_array2_to_tensor(Some(&_attention_mask), self.get_device()).unwrap();
+        let _attention_mask =
+            option_array2_to_tensor(Some(&_attention_mask), self.get_device()).unwrap();
         #[cfg(feature = "libtorch")]
         let effective_batch_size = input_ids.size()[0];
         let sequence_length = input_ids.size()[1];

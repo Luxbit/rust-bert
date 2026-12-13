@@ -181,10 +181,12 @@ impl SentenceEmbeddingsOption {
                         )
                     })?;
                 // ONNX-encoder branch: the pooling modules are built on CPU by
-            // construction (VarStore::new(tch::Device::Cpu)), so the hidden
-            // state round-trips through CPU here by design.
-            let logits =
-                crate::common::tensor_conversion::array_to_tensor_f32(&hidden, tch::Device::Cpu)?;
+                // construction (VarStore::new(tch::Device::Cpu)), so the hidden
+                // state round-trips through CPU here by design.
+                let logits = crate::common::tensor_conversion::array_to_tensor_f32(
+                    &hidden,
+                    tch::Device::Cpu,
+                )?;
                 Ok((logits, None))
             }
             #[cfg(feature = "libtorch")]
