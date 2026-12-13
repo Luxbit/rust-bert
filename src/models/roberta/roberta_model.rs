@@ -95,7 +95,7 @@ impl RobertaConfigResources {
     /// Shared under Apache 2.0 license by the Hugging Face Inc. team at <https://huggingface.co/distilroberta-base>. Modified with conversion to C-array format.
     pub const DISTILROBERTA_BASE: (&'static str, &'static str) = (
         "distilroberta-base/config",
-        "https://cdn.huggingface.co/distilroberta-base-config.json",
+        "https://huggingface.co/distilroberta-base/resolve/main/config.json",
     );
     /// Shared under Apache 2.0 license by [deepset](https://deepset.ai) at <https://huggingface.co/deepset/roberta-base-squad2>. Modified with conversion to C-array format.
     pub const ROBERTA_QA: (&'static str, &'static str) = (
@@ -148,7 +148,7 @@ impl RobertaVocabResources {
     /// Shared under Apache 2.0 license by the Hugging Face Inc. team at <https://huggingface.co/distilroberta-base>. Modified with conversion to C-array format.
     pub const DISTILROBERTA_BASE: (&'static str, &'static str) = (
         "distilroberta-base/vocab",
-        "https://cdn.huggingface.co/distilroberta-base-vocab.json",
+        "https://huggingface.co/distilroberta-base/resolve/main/vocab.json",
     );
     /// Shared under Apache 2.0 license by [deepset](https://deepset.ai) at <https://huggingface.co/deepset/roberta-base-squad2>. Modified with conversion to C-array format.
     pub const ROBERTA_QA: (&'static str, &'static str) = (
@@ -201,7 +201,7 @@ impl RobertaMergesResources {
     /// Shared under Apache 2.0 license by the Hugging Face Inc. team at <https://huggingface.co/distilroberta-base>. Modified with conversion to C-array format.
     pub const DISTILROBERTA_BASE: (&'static str, &'static str) = (
         "distilroberta-base/merges",
-        "https://cdn.huggingface.co/distilroberta-base-merges.txt",
+        "https://huggingface.co/distilroberta-base/resolve/main/merges.txt",
     );
     /// Shared under Apache 2.0 license by [deepset](https://deepset.ai) at <https://huggingface.co/deepset/roberta-base-squad2>. Modified with conversion to C-array format.
     pub const ROBERTA_QA: (&'static str, &'static str) = (
