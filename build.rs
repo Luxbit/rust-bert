@@ -20,6 +20,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LIBTORCH").is_none() {
         return;
     }
+    // In doc-only mode no LibTorch is present (torch-sys skips the download and
+    // native build), so emitting `-ltorch` here would make rustdoc unable to
+    // link doctest binaries (`rust-lld: error: unable to find library -ltorch`).
+    if std::env::var_os("CARGO_FEATURE_LIBTORCH_DOC_ONLY").is_some() {
+        return;
+    }
 
     let os = std::env::var("CARGO_CFG_TARGET_OS").expect("Unable to get TARGET_OS");
     match os.as_str() {
